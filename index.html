@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surfin Balance — Marketing & Funnel Audit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #E67F22;
+            --orange-light: #F0983E;
+            --orange-dark: #C96A14;
+            --orange-glow: rgba(230,127,34,0.12);
+            --blue: #166CE1;
+            --blue-light: #3B8AF0;
+            --blue-dark: #1258B8;
+            --cream: #FAF6F0;
+            --cream-dark: #F0EAE0;
+            --cream-deep: #E8E0D4;
+            --bg-base: #FDF9F3;
+            --bg-card: #FFFFFF;
+            --bg-surface: #FAF6F0;
+            --bg-elevated: #F5EFE6;
+            --text-primary: #1A1612;
+            --text-secondary: #6B5E52;
+            --text-muted: #9C8E80;
+            --positive: #2D8F5E;
+            --negative: #C43C3C;
+            --warning: #D4880A;
+            --info: #166CE1;
+            --border: rgba(180,160,130,0.2);
+            --border-hover: rgba(230,127,34,0.35);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+            --sidebar-w: 260px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 1px 3px rgba(120,100,70,0.06);
+            --shadow-md: 0 4px 16px rgba(120,100,70,0.08);
+            --shadow-lg: 0 8px 32px rgba(120,100,70,0.1);
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: rgba(230,127,34,0.25); border-radius: 3px; }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            position: fixed; left: 0; top: 0;
+            width: var(--sidebar-w); height: 100vh;
+            background: #FFFCF7;
+            border-right: 1px solid var(--border);
+            padding: 28px 18px;
+            display: flex; flex-direction: column;
+            z-index: 100; overflow-y: auto;
+        }
+        .logo { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+        .logo-mark {
+            width:44px; height:44px;
+            background: linear-gradient(135deg, var(--orange), var(--blue));
+            border-radius:12px;
+            display:flex; align-items:center; justify-content:center;
+            font-weight:900; font-size:20px; color:#fff;
+            box-shadow: 0 4px 16px rgba(230,127,34,0.3);
+            position: relative; overflow: hidden;
+        }
+        .logo-mark::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.2));
+        }
+        .logo-text { font-size:17px; font-weight:800; letter-spacing:0.5px; line-height:1.2; color:var(--text-primary); }
+        .logo-text span { display:block; font-size:11px; font-weight:500; color:var(--text-muted); letter-spacing:0; }
+        .nav-section {
+            font-size:10px; font-weight:700; letter-spacing:2px;
+            text-transform:uppercase; color:var(--text-muted);
+            margin:24px 0 8px;
+        }
+        .nav-link {
+            display:flex; align-items:center; gap:10px;
+            padding:9px 14px; border-radius:var(--radius-sm);
+            color:var(--text-secondary); text-decoration:none;
+            font-size:13px; font-weight:500;
+            transition:var(--transition); cursor:pointer;
+        }
+        .nav-link:hover, .nav-link.active {
+            background:var(--orange-glow); color:var(--orange-dark);
+        }
+        .nav-link.active { box-shadow:inset 3px 0 0 var(--orange); font-weight:600; }
+        .nav-icon { width:18px; text-align:center; font-size:14px; }
+        .sidebar-footer {
+            margin-top:auto; padding-top:16px;
+            border-top:1px solid var(--border);
+            font-size:11px; color:var(--text-muted);
+        }
+        .sidebar-footer .prepared { font-weight:600; color:var(--text-secondary); margin-bottom:2px; }
+
+        /* ── MAIN ── */
+        .main {
+            margin-left: var(--sidebar-w);
+            padding: 32px 40px 80px;
+            min-height: 100vh;
+        }
+
+        /* ── SECTION ── */
+        .section { margin-bottom:56px; }
+        .section-header { display:flex; align-items:center; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+        .section-badge {
+            display:inline-flex; align-items:center; gap:6px;
+            padding:4px 14px; background:var(--orange-glow);
+            border:1px solid rgba(230,127,34,0.2); border-radius:20px;
+            font-size:10px; font-weight:700; letter-spacing:2px;
+            text-transform:uppercase; color:var(--orange);
+        }
+        .section-title { font-size:26px; font-weight:800; letter-spacing:-0.5px; color:var(--text-primary); }
+
+        /* ── CARDS ── */
+        .card {
+            background:var(--bg-card); border:1px solid var(--border);
+            border-radius:var(--radius); padding:24px;
+            transition:var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        .card:hover { border-color:var(--border-hover); box-shadow:var(--shadow-md); }
+
+        /* ── GRIDS ── */
+        .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+        .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+        .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+        .grid-1 { display:grid; grid-template-columns:1fr; gap:20px; }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(135deg, rgba(230,127,34,0.06) 0%, rgba(22,108,225,0.04) 50%, var(--cream) 100%);
+            border:1px solid var(--border); border-radius:var(--radius);
+            padding:52px; margin-bottom:48px; position:relative; overflow:hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .hero::before {
+            content:''; position:absolute; top:-2px; left:0; right:0; height:4px;
+            background:linear-gradient(90deg, var(--orange), var(--blue), var(--orange-light));
+        }
+        .hero::after {
+            content:''; position:absolute; top:0; right:0; width:35%; height:100%;
+            background:radial-gradient(ellipse at 80% 50%, rgba(230,127,34,0.06) 0%, transparent 60%);
+            pointer-events:none;
+        }
+        .hero-badge {
+            display:inline-flex; align-items:center; gap:8px;
+            padding:6px 16px; background:var(--orange-glow);
+            border:1px solid rgba(230,127,34,0.2); border-radius:24px;
+            font-size:11px; font-weight:700; letter-spacing:2px;
+            text-transform:uppercase; color:var(--orange); margin-bottom:20px;
+        }
+        .hero h1 {
+            font-size:44px; font-weight:900; letter-spacing:-1.5px;
+            line-height:1.1; margin-bottom:16px; color:var(--text-primary);
+        }
+        .hero h1 span {
+            background:linear-gradient(135deg,var(--orange),var(--blue));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .hero-tagline { font-size:18px; color:var(--text-secondary); max-width:560px; line-height:1.6; }
+        .hero-stats { display:flex; gap:48px; margin-top:32px; }
+        .hero-stat-value { font-size:28px; font-weight:800; color:var(--orange); }
+        .hero-stat-label { font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; }
+
+        /* ── KPI ── */
+        .kpi-card { text-align:center; position:relative; overflow:hidden; }
+        .kpi-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            opacity:0; transition:var(--transition);
+        }
+        .kpi-card:hover::before { opacity:1; }
+        .kpi-card.orange::before { background:var(--orange); }
+        .kpi-card.blue::before { background:var(--blue); }
+        .kpi-card.green::before { background:var(--positive); }
+        .kpi-card.red::before { background:var(--negative); }
+        .kpi-label {
+            font-size:11px; font-weight:600; letter-spacing:2px;
+            text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;
+        }
+        .kpi-value { font-size:36px; font-weight:900; letter-spacing:-1px; }
+        .kpi-value.orange { color:var(--orange); }
+        .kpi-value.blue { color:var(--blue); }
+        .kpi-value.green { color:var(--positive); }
+        .kpi-value.red { color:var(--negative); }
+        .kpi-sub { font-size:12px; color:var(--text-secondary); margin-top:4px; }
+
+        /* ── TAGS ── */
+        .tag {
+            display:inline-block; padding:3px 10px; border-radius:10px;
+            font-size:10px; font-weight:700; letter-spacing:1px;
+            text-transform:uppercase; margin-bottom:10px;
+        }
+        .tag-critical { background:rgba(196,60,60,0.1); color:var(--negative); }
+        .tag-warning { background:rgba(212,136,10,0.1); color:var(--warning); }
+        .tag-good { background:rgba(45,143,94,0.1); color:var(--positive); }
+        .tag-info { background:rgba(22,108,225,0.1); color:var(--blue); }
+
+        /* ── COMPARE CARDS ── */
+        .compare-header {
+            font-size:11px; font-weight:700; letter-spacing:2px;
+            text-transform:uppercase; margin-bottom:14px; padding-bottom:10px;
+            border-bottom:1px solid var(--border);
+        }
+        .compare-header.positive { color:var(--positive); }
+        .compare-header.negative { color:var(--negative); }
+        .compare-item {
+            display:flex; align-items:flex-start; gap:8px;
+            padding:7px 0; font-size:13px; color:var(--text-secondary); line-height:1.5;
+        }
+        .compare-item .dot-green { color:var(--positive); font-weight:700; flex-shrink:0; }
+        .compare-item .dot-red { color:var(--negative); font-weight:700; flex-shrink:0; }
+
+        /* ── ISSUE CARDS ── */
+        .issue-card { position:relative; overflow:hidden; }
+        .issue-card::before {
+            content:''; position:absolute; top:0; left:0; bottom:0; width:3px;
+        }
+        .issue-card.critical::before { background:var(--negative); }
+        .issue-card.warning::before { background:var(--warning); }
+        .issue-title { font-size:15px; font-weight:700; margin-bottom:8px; color:var(--text-primary); }
+        .issue-desc { font-size:13px; color:var(--text-secondary); line-height:1.6; }
+        .issue-fix {
+            margin-top:12px; padding:10px 14px;
+            background:rgba(230,127,34,0.06); border-radius:var(--radius-xs);
+            border-left:3px solid var(--orange);
+            font-size:12px; color:var(--text-secondary);
+        }
+        .issue-fix strong { color:var(--orange); }
+
+        /* ── ROOT CAUSE ── */
+        .root-cause-card { position:relative; overflow:hidden; padding-left:48px; }
+        .root-cause-num {
+            position:absolute; left:20px; top:22px;
+            font-size:24px; font-weight:900; color:rgba(230,127,34,0.15);
+        }
+        .root-cause-title { font-size:14px; font-weight:700; margin-bottom:4px; }
+        .root-cause-desc { font-size:12px; color:var(--text-secondary); line-height:1.5; }
+
+        /* ── PHASE CARDS ── */
+        .phase-card { position:relative; overflow:hidden; }
+        .phase-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+        }
+        .phase-card.p1::before { background: linear-gradient(90deg, var(--orange), var(--orange-light)); }
+        .phase-card.p2::before { background: linear-gradient(90deg, var(--blue), var(--blue-light)); }
+        .phase-card.p3::before { background: linear-gradient(90deg, var(--warning), #F0B429); }
+        .phase-card.p4::before { background: linear-gradient(90deg, var(--positive), #45B87F); }
+        .phase-label {
+            font-size:10px; font-weight:700; letter-spacing:2px;
+            text-transform:uppercase; margin-bottom:8px;
+        }
+        .phase-card.p1 .phase-label { color:var(--orange); }
+        .phase-card.p2 .phase-label { color:var(--blue); }
+        .phase-card.p3 .phase-label { color:var(--warning); }
+        .phase-card.p4 .phase-label { color:var(--positive); }
+        .phase-title { font-size:18px; font-weight:700; margin-bottom:6px; }
+        .phase-time { font-size:11px; color:var(--text-muted); margin-bottom:16px; }
+        .phase-items { list-style:none; }
+        .phase-items li {
+            padding:8px 0; border-bottom:1px solid rgba(180,160,130,0.1);
+            font-size:13px; color:var(--text-secondary); line-height:1.5;
+            display:flex; align-items:flex-start; gap:8px;
+        }
+        .phase-items li:last-child { border-bottom:none; }
+        .phase-items li::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--orange); flex-shrink:0; margin-top:7px; }
+        .phase-card.p2 .phase-items li::before { background:var(--blue); }
+        .phase-card.p3 .phase-items li::before { background:var(--warning); }
+        .phase-card.p4 .phase-items li::before { background:var(--positive); }
+
+        /* ── METRICS ── */
+        .metric-row {
+            display:flex; align-items:center; justify-content:space-between;
+            padding:14px 0; border-bottom:1px solid rgba(180,160,130,0.1);
+        }
+        .metric-row:last-child { border-bottom:none; }
+        .metric-name { font-size:14px; font-weight:600; color:var(--text-primary); }
+        .metric-target { font-size:14px; font-weight:800; color:var(--orange); }
+        .metric-current { font-size:12px; color:var(--text-muted); }
+        .metric-bar-bg {
+            flex:1; max-width:200px; height:6px; background:var(--cream-dark);
+            border-radius:3px; margin:0 20px; overflow:hidden;
+        }
+        .metric-bar { height:100%; border-radius:3px; }
+
+        /* ── ROADMAP ── */
+        .roadmap { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+        .roadmap::before {
+            content:''; position:absolute; top:38px; left:60px; right:60px;
+            height:3px; background:linear-gradient(90deg,var(--orange),var(--blue),var(--warning),var(--positive));
+            border-radius:2px;
+        }
+        .roadmap-phase { text-align:center; padding:0 10px; }
+        .roadmap-dot {
+            width:20px; height:20px; border-radius:50%;
+            border:3px solid var(--orange); background:var(--bg-base);
+            margin:28px auto 16px; position:relative; z-index:2;
+        }
+        .roadmap-phase:nth-child(1) .roadmap-dot { background:var(--orange); border-color:var(--orange); }
+        .roadmap-phase:nth-child(2) .roadmap-dot { border-color:var(--blue); }
+        .roadmap-phase:nth-child(3) .roadmap-dot { border-color:var(--warning); }
+        .roadmap-phase:nth-child(4) .roadmap-dot { border-color:var(--positive); }
+        .roadmap-label { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--orange); }
+        .roadmap-title { font-size:14px; font-weight:700; margin:4px 0 8px; }
+        .roadmap-time { font-size:11px; color:var(--text-muted); margin-bottom:12px; }
+        .roadmap-features { list-style:none; font-size:12px; color:var(--text-secondary); text-align:left; }
+        .roadmap-features li { padding:3px 0; padding-left:14px; position:relative; }
+        .roadmap-features li::before { content:''; position:absolute; left:2px; top:9px; width:4px; height:4px; border-radius:50%; background:var(--text-muted); }
+
+        /* ── COMPETITIVE TABLE ── */
+        .comp-table { width:100%; border-collapse:collapse; font-size:13px; }
+        .comp-table th {
+            text-align:left; padding:10px 14px; font-size:10px;
+            font-weight:700; letter-spacing:2px; text-transform:uppercase;
+            color:var(--text-muted); border-bottom:2px solid var(--cream-deep);
+        }
+        .comp-table td {
+            padding:12px 14px; border-bottom:1px solid rgba(180,160,130,0.1);
+            color:var(--text-secondary);
+        }
+        .comp-table tr:hover td { background:rgba(230,127,34,0.03); }
+        .comp-table .highlight { color:var(--orange); font-weight:700; }
+        .comp-table .price { font-weight:700; color:var(--text-primary); }
+
+        /* ── CTA ── */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(230,127,34,0.08) 0%, rgba(22,108,225,0.05) 100%);
+            border:1px solid rgba(230,127,34,0.2); border-radius:var(--radius);
+            padding:48px; text-align:center; position:relative; overflow:hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .cta-section::before {
+            content:''; position:absolute; top:-2px; left:0; right:0; height:4px;
+            background:linear-gradient(90deg, var(--orange), var(--blue));
+        }
+        .cta-title { font-size:32px; font-weight:900; letter-spacing:-1px; margin-bottom:12px; }
+        .cta-sub { font-size:16px; color:var(--text-secondary); max-width:500px; margin:0 auto 28px; }
+
+        /* ── STACK ── */
+        .stack-chip {
+            display:inline-flex; align-items:center; gap:6px;
+            padding:7px 14px; background:var(--bg-elevated);
+            border:1px solid var(--border); border-radius:8px;
+            font-size:12px; font-weight:500; color:var(--text-secondary);
+            transition:var(--transition);
+        }
+        .stack-chip:hover { border-color:var(--border-hover); }
+        .stack-chip.danger { border-color:rgba(196,60,60,0.25); color:var(--negative); background:rgba(196,60,60,0.04); }
+        .stack-chip.good { border-color:rgba(45,143,94,0.25); color:var(--positive); background:rgba(45,143,94,0.04); }
+        .stack-grid { display:flex; flex-wrap:wrap; gap:10px; }
+
+        /* ── SECTION DIVIDER ── */
+        .section-divider {
+            background: linear-gradient(135deg, rgba(230,127,34,0.06) 0%, rgba(22,108,225,0.03) 100%);
+            border:1px solid var(--border); border-radius:var(--radius);
+            padding:32px 40px; margin-bottom:56px;
+            text-align:center; box-shadow: var(--shadow-sm);
+        }
+        .section-divider h2 { font-size:32px; font-weight:900; letter-spacing:-1px; color:var(--text-primary); }
+        .section-divider p { font-size:14px; color:var(--text-secondary); margin-top:8px; }
+
+        /* ── BULLET LIST ── */
+        .bullet-list { list-style:none; }
+        .bullet-list li {
+            padding:10px 0; border-bottom:1px solid rgba(180,160,130,0.1);
+            font-size:13px; color:var(--text-secondary); line-height:1.6;
+            display:flex; align-items:flex-start; gap:10px;
+        }
+        .bullet-list li:last-child { border-bottom:none; }
+        .bullet-list li .bullet {
+            width:6px; height:6px; border-radius:50%;
+            background:var(--orange); flex-shrink:0; margin-top:7px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width:1200px) {
+            .grid-4 { grid-template-columns:repeat(2,1fr); }
+            .roadmap { grid-template-columns:repeat(2,1fr); }
+            .roadmap::before { display:none; }
+        }
+        @media (max-width:768px) {
+            .sidebar { display:none; }
+            .main { margin-left:0; padding:20px; }
+            .hero { padding:32px; }
+            .hero h1 { font-size:28px; }
+            .grid-3, .grid-2 { grid-template-columns:1fr; }
+            .hero-stats { flex-direction:column; gap:16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+    <div class="logo">
+        <div class="logo-mark">SB</div>
+        <div class="logo-text">Surfin Balance<span>Marketing Audit</span></div>
+    </div>
+
+    <div class="nav-section">Audit</div>
+    <a class="nav-link active" href="#overview"><span class="nav-icon">&#9673;</span> Uebersicht</a>
+    <a class="nav-link" href="#product"><span class="nav-icon">&#9634;</span> Produkt & Angebot</a>
+    <a class="nav-link" href="#page"><span class="nav-icon">&#9638;</span> Produktseite</a>
+    <a class="nav-link" href="#reviews"><span class="nav-icon">&#9733;</span> Bewertungen</a>
+    <a class="nav-link" href="#brand"><span class="nav-icon">&#9670;</span> Marke & Identitaet</a>
+    <a class="nav-link" href="#stack"><span class="nav-icon">&#9881;</span> Marketing Stack</a>
+    <a class="nav-link" href="#content"><span class="nav-icon">&#9997;</span> Content & SEO</a>
+    <a class="nav-link" href="#competitive"><span class="nav-icon">&#9878;</span> Wettbewerb</a>
+
+    <div class="nav-section">Expansion</div>
+    <a class="nav-link" href="#audiences"><span class="nav-icon">&#9733;</span> Neue Zielgruppen</a>
+    <a class="nav-link" href="#audience-office"><span class="nav-icon">&#9638;</span> Buero & Ruecken</a>
+    <a class="nav-link" href="#audience-seniors"><span class="nav-icon">&#9673;</span> Senioren</a>
+    <a class="nav-link" href="#audience-ankle"><span class="nav-icon">&#9670;</span> Sport-Reha</a>
+    <a class="nav-link" href="#audience-adhd"><span class="nav-icon">&#9634;</span> ADHS Kinder</a>
+    <a class="nav-link" href="#angles"><span class="nav-icon">&#9878;</span> Angle-Map</a>
+
+    <div class="nav-section">Diagnose</div>
+    <a class="nav-link" href="#rootcause"><span class="nav-icon">&#9888;</span> Ursachen</a>
+
+    <div class="nav-section">Strategie</div>
+    <a class="nav-link" href="#phase1"><span class="nav-icon">1</span> Fundament</a>
+    <a class="nav-link" href="#phase2"><span class="nav-icon">2</span> Akquise</a>
+    <a class="nav-link" href="#phase3"><span class="nav-icon">3</span> Retention</a>
+    <a class="nav-link" href="#phase4"><span class="nav-icon">4</span> Skalierung</a>
+    <a class="nav-link" href="#metrics"><span class="nav-icon">&#9650;</span> Ziel-KPIs</a>
+    <a class="nav-link" href="#roadmap"><span class="nav-icon">&#8594;</span> Roadmap</a>
+    <a class="nav-link" href="#nextsteps"><span class="nav-icon">&#10003;</span> Naechste Schritte</a>
+
+    <div class="sidebar-footer">
+        <div class="prepared">Erstellt von CCS</div>
+        <div>Maerz 2026</div>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- HERO -->
+    <section class="hero" id="overview">
+        <div class="hero-badge">Growth Optimization Audit</div>
+        <h1>Surfin <span>Balance</span></h1>
+        <p class="hero-tagline">Marketing & Funnel Audit + Skalierungsstrategie. Starke Basis. Gezielte Optimierung. Skalierbares Wachstum.</p>
+        <div class="hero-stats">
+            <div>
+                <div class="hero-stat-value">&euro;179,99</div>
+                <div class="hero-stat-label">Produktpreis</div>
+            </div>
+            <div>
+                <div class="hero-stat-value">906</div>
+                <div class="hero-stat-label">Verifizierte Bewertungen</div>
+            </div>
+            <div>
+                <div class="hero-stat-value">80.000+</div>
+                <div class="hero-stat-label">Zufriedene Kunden</div>
+            </div>
+            <div>
+                <div class="hero-stat-value">9</div>
+                <div class="hero-stat-label">Farbvarianten inkl. Limited</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE SUMMARY -->
+    <section class="section" id="exec">
+        <div class="section-header">
+            <span class="section-badge">Zusammenfassung</span>
+        </div>
+        <div class="grid-1">
+            <div class="card">
+                <ul class="bullet-list">
+                    <li><span class="bullet"></span>Surfin Balance hat eine <strong style="color:var(--positive)">solide Produktseite</strong>: GemPages Custom-Landingpage mit Video-Hero, 906 verifizierte Bewertungen, 12 FAQ-Eintraege, Sticky-Cart, Post-Cart-Upsells und &bdquo;Deutschlands #1 Balance Board&ldquo;-Positionierung. Das Fundament ist stark.</li>
+                    <li><span class="bullet"></span>Die Performance-Probleme liegen <strong>nicht an einer kaputten Seite</strong>, sondern an: Creative Fatigue bei Meta Ads, moeglicher Taboola-Budgetverschwendung, Zielgruppen-Fragmentierung in Paid und einer ungenutzten Klaviyo-Retention-Engine.</li>
+                    <li><span class="bullet"></span>Die Marke adressiert bereits medizinische Nischen (Rueckenschmerzen, Beckenboden, ADHS) auf der Produktseite &mdash; aber Paid Acquisition braucht eine klarere primaere Zielgruppe fuer effiziente Meta-Optimierung.</li>
+                    <li><span class="bullet"></span>Riesiges ungenutztes Potenzial: 80.000+ Kundenbasis ohne E-Mail-Retention-Flows, keine Quiz-basierte Lead-Erfassung, keine systematische UGC-Strategie und 10+ unerschlossene medizinische Zielgruppen mit starker Evidenz.</li>
+                    <li><span class="bullet"></span>Unser 4-Phasen-Plan optimiert zuerst das Bestehende, baut dann gezielte Akquise- und Retention-Engines auf und erschliesst neue Zielgruppen fuer skalierbares, profitables Wachstum innerhalb von 12 Wochen.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURRENT STATE AUDIT -->
+    <div class="section-divider" id="audit">
+        <h2>Aktueller Stand: Audit</h2>
+        <p>Was wir bei Produkt, Website, Marketing und Marke gefunden haben</p>
+    </div>
+
+    <!-- PRODUCT -->
+    <section class="section" id="product">
+        <div class="section-header">
+            <span class="section-badge">Produkt & Angebot</span>
+            <h3 class="section-title">Produkt- & Angebotsanalyse</h3>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div class="compare-header positive">Was funktioniert</div>
+                <div class="compare-item"><span class="dot-green">+</span> 100% echtes Holz + Kork &mdash; Premium-Materialien</div>
+                <div class="compare-item"><span class="dot-green">+</span> App mit Videokursen kostenlos dabei</div>
+                <div class="compare-item"><span class="dot-green">+</span> 9 Farbvarianten inkl. LIMITED Editions (Marble, Flower)</div>
+                <div class="compare-item"><span class="dot-green">+</span> Post-Cart-Upsells vorhanden (2. Board &euro;100 Rabatt, Wandhalterung, Tasche)</div>
+                <div class="compare-item"><span class="dot-green">+</span> &bdquo;Deutschlands #1 Balance Board&ldquo; &mdash; starke Marktpositionierung</div>
+                <div class="compare-item"><span class="dot-green">+</span> 80.000+ zufriedene Kunden als Social Proof</div>
+                <div class="compare-item"><span class="dot-green">+</span> Multi-Schwierigkeitssystem (Anfaenger bis Fortgeschritten)</div>
+                <div class="compare-item"><span class="dot-green">+</span> Umwelt-Engagement (Ocean Plastic Removal)</div>
+            </div>
+            <div class="card">
+                <div class="compare-header negative">Optimierungspotenzial</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> &euro;359,90 Vergleichspreis riskiert EU-Omnibus-Compliance</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> Upsell-Flow vorhanden, aber Potenzial fuer hoehere Margen (App Premium, Abo)</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> Null wiederkehrender Umsatz &mdash; kein Abo-Modell, keine Verbrauchsartikel</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> Bundle-Optionen begrenzt &mdash; kein klares Starter/Komplett/Familien-Tiering</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> App kostenlos dabei, aber nicht als eigenstaendiger Mehrwert monetarisiert</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> Kein Zubehoer-Funnel fuer systematische Wiederholungskaeufe</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT PAGE -->
+    <section class="section" id="page">
+        <div class="section-header">
+            <span class="section-badge">Produktseite</span>
+            <h3 class="section-title">Produktseiten-Audit</h3>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div class="compare-header positive">Starke Grundlage</div>
+                <div class="compare-item"><span class="dot-green">+</span> GemPages Custom-Landingpage (kein Standard-Shopify)</div>
+                <div class="compare-item"><span class="dot-green">+</span> Video-Hero-Sektion mit Produktdemo</div>
+                <div class="compare-item"><span class="dot-green">+</span> 12 FAQ-Eintraege beantworten wichtige Einwaende</div>
+                <div class="compare-item"><span class="dot-green">+</span> Sticky-Cart-Elemente beim Scrollen</div>
+                <div class="compare-item"><span class="dot-green">+</span> 906 verifizierte Bewertungen prominent angezeigt</div>
+                <div class="compare-item"><span class="dot-green">+</span> &bdquo;Deutschlands #1 Balance Board&ldquo; Benefit-Headline</div>
+                <div class="compare-item"><span class="dot-green">+</span> Countdown-Timer + Scarcity-Elemente</div>
+                <div class="compare-item"><span class="dot-green">+</span> Trust Badges (Trusted Shops, Testsieger)</div>
+                <div class="compare-item"><span class="dot-green">+</span> Sektionen fuer Ruecken, Beckenboden, ADHS bereits vorhanden</div>
+                <div class="compare-item"><span class="dot-green">+</span> 9 Farbvarianten mit visuellem Selektor</div>
+            </div>
+            <div class="card">
+                <div class="compare-header negative">Optimierungspotenzial</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> Testsieger 2023 ist 3 Jahre alt &mdash; verliert an Glaubwuerdigkeit</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> Kein Vergleichschart vs. Wettbewerber</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> Mobile Experience via Clarity-Heatmaps ueberpruefen</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> Keine Quiz-Integration fuer Lead-Erfassung auf der Seite</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> Video-Content ausbaufaehig (mehr Use-Case-Demos)</div>
+                <div class="compare-item"><span class="dot-red">&times;</span> Einige Sektionen textlastig &mdash; mehr visuelle Breakdowns moeglich</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section" id="reviews">
+        <div class="section-header">
+            <span class="section-badge">Bewertungen</span>
+            <h3 class="section-title">906 Bewertungen = Starker Social Proof</h3>
+        </div>
+        <div class="grid-4">
+            <div class="card kpi-card green">
+                <div class="kpi-label">Verifizierte Bewertungen</div>
+                <div class="kpi-value green">906</div>
+                <div class="kpi-sub">Exzellentes Volumen</div>
+            </div>
+            <div class="card kpi-card green">
+                <div class="kpi-label">Durchschnittsbewertung</div>
+                <div class="kpi-value green">~4,9</div>
+                <div class="kpi-sub">Exzellente Qualitaet</div>
+            </div>
+            <div class="card kpi-card orange">
+                <div class="kpi-label">Zufriedene Kunden</div>
+                <div class="kpi-value orange">80.000+</div>
+                <div class="kpi-sub">Hero Social Proof</div>
+            </div>
+            <div class="card kpi-card blue">
+                <div class="kpi-label">Naechstes Ziel</div>
+                <div class="kpi-value blue">UGC</div>
+                <div class="kpi-sub">Foto-/Video-Reviews</div>
+            </div>
+        </div>
+        <div class="grid-1" style="margin-top:20px;">
+            <div class="card">
+                <ul class="bullet-list">
+                    <li><span class="bullet"></span>906 verifizierte Bewertungen bei ~4,9/5 sind ein <strong style="color:var(--positive)">starkes Vertrauenssignal</strong> fuer den Preispunkt &euro;179,99. Hier liegt kein Defizit.</li>
+                    <li><span class="bullet"></span>Die &bdquo;80.000+ zufriedene Kunden&ldquo;-Aussage im Hero verstaerkt den Social Proof zusaetzlich &mdash; das ist gelebte Marke.</li>
+                    <li><span class="bullet"></span><strong style="color:var(--orange)">Optimierung:</strong> Foto- und Video-Reviews incentivieren (&euro;10 Zubehoer-Rabatt). Visueller UGC konvertiert 2-3x besser als Textbewertungen.</li>
+                    <li><span class="bullet"></span><strong style="color:var(--orange)">Optimierung:</strong> Automatisierter Klaviyo Post-Purchase Review Flow einrichten, um Bewertungswachstum zu systematisieren.</li>
+                    <li><span class="bullet"></span><strong style="color:var(--orange)">Optimierung:</strong> Beste Bewertungen als UGC-Creatives fuer Meta Ads wiederverwerten &mdash; authentischer Social Proof konvertiert besser als Stockvideo.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND -->
+    <section class="section" id="brand">
+        <div class="section-header">
+            <span class="section-badge">Marke</span>
+            <h3 class="section-title">Positionierung & Zielgruppen-Fokus</h3>
+        </div>
+        <div class="grid-3">
+            <div class="card issue-card warning" style="padding-left:16px;">
+                <span class="tag tag-warning">Optimieren</span>
+                <div class="issue-title">Paid braucht EINEN Fokus</div>
+                <div class="issue-desc">Die Produktseite adressiert bereits Kinder, Fitness, Ruecken, Beckenboden und ADHS &mdash; das ist on-site gut. Aber Paid Acquisition braucht EINE primaere Zielgruppe, damit Meta effizient optimieren kann.</div>
+            </div>
+            <div class="card issue-card warning" style="padding-left:16px;">
+                <span class="tag tag-warning">Veraltet</span>
+                <div class="issue-title">Testsieger 2023</div>
+                <div class="issue-desc">&bdquo;Testsieger 2023&ldquo; ist euer staerkstes Vertrauenssignal &mdash; aber es ist 3 Jahre alt. Neue Tests oder Zertifizierungen wuerden die Autoritaet erneuern.</div>
+            </div>
+            <div class="card issue-card warning" style="padding-left:16px;">
+                <span class="tag tag-warning">Chance</span>
+                <div class="issue-title">Medizinische Nischen bereits angetestet</div>
+                <div class="issue-desc">Rueckenschmerzen, Beckenboden und ADHS sind bereits auf der Produktseite. Das zeigt Marktverstaendnis &mdash; jetzt mit dedizierten Landingpages und Paid-Angles professionalisieren.</div>
+            </div>
+        </div>
+        <div class="grid-1" style="margin-top:20px;">
+            <div class="card">
+                <div class="issue-fix"><strong>STRATEGIE:</strong> Primaere Paid-Zielgruppe: Aktive Erwachsene 30-50. Medizinische Nischen ueber dedizierte Landingpages und segmentierte Ads ansprechen &mdash; nicht alles in eine Seite packen.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section" id="stack">
+        <div class="section-header">
+            <span class="section-badge">Stack</span>
+            <h3 class="section-title">Marketing-Stack-Bewertung</h3>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div class="compare-header positive">Starkes Fundament</div>
+                <div class="stack-grid">
+                    <span class="stack-chip good">Google Analytics</span>
+                    <span class="stack-chip good">Facebook Pixel</span>
+                    <span class="stack-chip good">Klaviyo</span>
+                    <span class="stack-chip good">Gorgias</span>
+                    <span class="stack-chip good">GemPages</span>
+                    <span class="stack-chip good">Microsoft Clarity</span>
+                    <span class="stack-chip">ABConvert</span>
+                    <span class="stack-chip">Trusted Shops</span>
+                    <span class="stack-chip">AIR Reviews</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="compare-header negative">Red Flags & ungenutztes Potenzial</div>
+                <div class="stack-grid" style="margin-bottom:16px;">
+                    <span class="stack-chip danger">Taboola (Budget pruefen)</span>
+                    <span class="stack-chip danger">Klaviyo (untergenutzt)</span>
+                </div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--negative)"></span>Taboola erkannt &mdash; Native Ads funktionieren selten fuer &euro;180 physische Produkte. Spend-Daten pruefen: wie viel Budget fliesst hierhin vs. Meta?</li>
+                    <li><span class="bullet" style="background:var(--negative)"></span>Klaviyo stark untergenutzt &mdash; kein Quiz-Funnel, kein Lead Magnet, keine automatisierten E-Mail-Flows ueber transaktional hinaus.</li>
+                    <li><span class="bullet" style="background:var(--warning)"></span>Microsoft Clarity verfuegbar &mdash; Heatmaps und Session Recordings nutzen, um echte Drop-Off-Punkte zu identifizieren.</li>
+                    <li><span class="bullet" style="background:var(--warning)"></span>ABConvert installiert, aber kein Nachweis systematischer Tests. Potenzial fuer Headline- und CTA-Optimierung.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="section" id="content">
+        <div class="section-header">
+            <span class="section-badge">Content</span>
+            <h3 class="section-title">Content & SEO: 6 Blog-Beitraege in 2 Jahren</h3>
+        </div>
+        <div class="grid-1">
+            <div class="card">
+                <ul class="bullet-list">
+                    <li><span class="bullet"></span>Blog hat nur 6 Artikel, neuester von Januar 2026. Frequenz: ~1 Beitrag alle 2-3 Monate.</li>
+                    <li><span class="bullet"></span>Themen sind lehrreich aber generisch &mdash; nicht keyword-optimiert fuer Kaufabsicht.</li>
+                    <li><span class="bullet"></span>Keine &bdquo;bestes Balance Board fuer [Anwendungsfall]&ldquo;-Vergleiche. Keine Kaufratgeber.</li>
+                    <li><span class="bullet"></span>Ihr habt eine App VOLLER Video-Content, aber null YouTube- oder Social-Video-Praesenz.</li>
+                    <li><span class="bullet"></span>Keine Content-Commerce-Verbindung &mdash; Blog-Beitraege verlinken nicht auf Produkte.</li>
+                    <li><span class="bullet"></span><strong style="color:var(--orange)">LOESUNG:</strong> 2 Beitraege/Woche mit High-Intent deutschen Keywords. YouTube-Kanal mit App-Uebungsinhalten.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPETITIVE -->
+    <section class="section" id="competitive">
+        <div class="section-header">
+            <span class="section-badge">Wettbewerb</span>
+            <h3 class="section-title">Wo Surfin im Markt steht</h3>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+            <table class="comp-table">
+                <thead>
+                    <tr><th>Segment</th><th>Marke</th><th>Preis</th><th>Staerke</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="tag tag-info">Premium</span></td>
+                        <td>Indo Board</td>
+                        <td class="price">&euro;150-300</td>
+                        <td>OG-Marke mit Athleten-Community und Bekanntheit</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-info">Mittelklasse</span></td>
+                        <td>Revolution Balance</td>
+                        <td class="price">&euro;100-200</td>
+                        <td>Design-fokussiert mit breitem Sortiment</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-good">Oeko</span></td>
+                        <td>Blue Planet Balance</td>
+                        <td class="price">&euro;80-150</td>
+                        <td>Nachhaltigkeits-Positionierung (direkter Wettbewerber)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-warning">DACH Lokal</span></td>
+                        <td>Wahu Board</td>
+                        <td class="price">&euro;100-150</td>
+                        <td>Lokaler Wettbewerber mit niedrigerem Preis</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-critical">Budget</span></td>
+                        <td>Yes4All</td>
+                        <td class="price">&euro;30-60</td>
+                        <td>Amazon-Dominanz mit massivem Review-Volumen</td>
+                    </tr>
+                    <tr style="background:rgba(230,127,34,0.05);">
+                        <td><span class="tag" style="background:var(--orange-glow);color:var(--orange);">Ihr</span></td>
+                        <td class="highlight">Surfin Balance</td>
+                        <td class="price">&euro;180</td>
+                        <td style="color:var(--text-primary);">Mid-Premium-Preis ohne klare Differenzierung ueber 3 Jahre alten Award + Oeko-Messaging hinaus</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top:16px; padding:12px 16px; background:rgba(230,127,34,0.04); border-radius:var(--radius-xs); font-size:13px; color:var(--text-secondary);">
+                <strong style="color:var(--orange)">Marktkontext:</strong> Balance-Board-Markt waechst mit 8% CAGR bis 2030. Smart Boards mit Sensoren sind die Innovationsfront &mdash; eure App ist ein untervermarktetes Asset.
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ NEW AUDIENCE EXPANSION ═══ -->
+    <div class="section-divider" id="audiences">
+        <h2>Neue Zielgruppen-Expansion</h2>
+        <p>10 unerschlossene Maerkte mit medizinischer Evidenz und hohem Kaufpotenzial</p>
+    </div>
+
+    <!-- AUDIENCE PRIORITY MATRIX -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-badge">Prioritaet</span>
+            <h3 class="section-title">Zielgruppen nach Marktpotenzial</h3>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+            <table class="comp-table">
+                <thead>
+                    <tr><th>Zielgruppe</th><th>Marktgroesse DE</th><th>Evidenz</th><th>Kaufbereitschaft</th><th>Prio</th></tr>
+                </thead>
+                <tbody>
+                    <tr style="background:rgba(230,127,34,0.05);">
+                        <td class="highlight">Bueroarbeiter / Ruecken</td>
+                        <td class="price">15 Mio.</td>
+                        <td><span class="tag tag-good">Stark</span></td>
+                        <td><span class="tag tag-good">Hoch (BGM)</span></td>
+                        <td><strong style="color:var(--orange);">A+</strong></td>
+                    </tr>
+                    <tr style="background:rgba(230,127,34,0.03);">
+                        <td class="highlight">Sturzpraevention Senioren</td>
+                        <td class="price">18 Mio. 65+</td>
+                        <td><span class="tag tag-good">RCTs</span></td>
+                        <td><span class="tag tag-warning">Familie</span></td>
+                        <td><strong style="color:var(--orange);">A</strong></td>
+                    </tr>
+                    <tr style="background:rgba(230,127,34,0.03);">
+                        <td class="highlight">Sprunggelenk / Sportler</td>
+                        <td class="price">Millionen</td>
+                        <td><span class="tag tag-good">RCTs</span></td>
+                        <td><span class="tag tag-good">Hoch</span></td>
+                        <td><strong style="color:var(--orange);">A</strong></td>
+                    </tr>
+                    <tr style="background:rgba(230,127,34,0.03);">
+                        <td class="highlight">ADHS bei Kindern</td>
+                        <td class="price">~500K</td>
+                        <td><span class="tag tag-good">Stark</span></td>
+                        <td><span class="tag tag-good">Hoch (Eltern)</span></td>
+                        <td><strong style="color:var(--orange);">A</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Fersenfasziitis</td>
+                        <td class="price">~8 Mio. Lifetime</td>
+                        <td><span class="tag tag-warning">Mittel</span></td>
+                        <td><span class="tag tag-good">Hoch</span></td>
+                        <td><strong>A-</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Schwangerschaft</td>
+                        <td class="price">~700K/Jahr</td>
+                        <td><span class="tag tag-warning">Mittel</span></td>
+                        <td><span class="tag tag-good">Hoch</span></td>
+                        <td><strong>B+</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Lipoedem</td>
+                        <td class="price">3,3-3,8 Mio.</td>
+                        <td><span class="tag tag-warning">Mittel</span></td>
+                        <td><span class="tag tag-warning">Mittel</span></td>
+                        <td><strong>B+</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Skoliose</td>
+                        <td class="price">~2% Jugend</td>
+                        <td><span class="tag tag-critical">Schwach</span></td>
+                        <td><span class="tag tag-warning">Mittel</span></td>
+                        <td><strong>B</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Post-Schlaganfall</td>
+                        <td class="price">~270K/Jahr</td>
+                        <td><span class="tag tag-warning">Mittel</span></td>
+                        <td><span class="tag tag-critical">Nische</span></td>
+                        <td><strong>B</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- TIER A AUDIENCES: DETAILED ANGLES -->
+    <section class="section" id="audience-office">
+        <div class="section-header">
+            <span class="section-badge" style="background:var(--orange-glow);color:var(--orange);">Tier A</span>
+            <h3 class="section-title">Bueroarbeiter & Rueckenschmerzen</h3>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">15 Mio. Zielgruppe</span>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;">Mechanismus</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet"></span>&bdquo;Bewegtes Stehen&ldquo; aktiviert Tiefenmuskulatur durch Mikrobewegungen &mdash; die genau die Muskeln, die durch Sitzen verkmmerert sind</li>
+                    <li><span class="bullet"></span>61% der Deutschen haben Rueckenschmerzen (RKI). 80% der Bueroarbeiter berichten wiederkehrende Schmerzen (AGR 2025)</li>
+                    <li><span class="bullet"></span>28% mit ergonomischem Arbeitsplatz schmerzfrei vs. nur 5% ohne</li>
+                    <li><span class="bullet"></span>Kombination mit Stehschreibtisch = natuerliches Produkt-Pairing</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;">Marketing-Angle & Hooks</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Hook:</strong> &bdquo;Dein Ruecken braucht Bewegung. Nicht noch eine Massage.&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>B2C Angle:</strong> Home-Office-Upgrade: &bdquo;30 Min am Tag reichen &mdash; und du arbeitest dabei weiter&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>B2B Angle:</strong> BGM-Tool fuer Unternehmen: &bdquo;Weniger Krankheitstage, mehr Produktivitaet&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>SEO:</strong> &bdquo;Balance Board Schreibtisch&ldquo;, &bdquo;Stehschreibtisch Zubehoer&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Partner:</strong> Stehschreibtisch-Marken (Flexispot, Ergotopia), BGM-Anbieter</li>
+                </ul>
+            </div>
+        </div>
+        <div class="grid-1" style="margin-top:16px;">
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--positive);margin-bottom:12px;">Action Steps</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--positive)"></span>Eigene Landingpage: surfinbalance.net/buero &mdash; Buero-spezifisch mit Stehschreibtisch-Imagery</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Meta Ad: UGC-Video &bdquo;Ich bin Entwickler. 10 Stunden am Tag am Schreibtisch. Nach 3 Wochen mit dem Board...&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>LinkedIn B2B Content: &bdquo;Warum wir 50 Balance Boards fuer unser Team bestellt haben&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Kooperation mit Ergotopia/boho office fuer Cross-Selling Bundle</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Steuerlich absetzbar als Arbeitsmittel fuer Home-Office positionieren</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SENIORS -->
+    <section class="section" id="audience-seniors">
+        <div class="section-header">
+            <span class="section-badge" style="background:var(--orange-glow);color:var(--orange);">Tier A</span>
+            <h3 class="section-title">Sturzpraevention Senioren</h3>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">18 Mio. Zielgruppe 65+</span>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;">Mechanismus & Evidenz</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet"></span>BMJ Meta-Analyse: Balance-Training reduziert schwere Sturzverletzungen um <strong style="color:var(--positive)">57%</strong> und Frakturen um <strong style="color:var(--positive)">61%</strong></li>
+                    <li><span class="bullet"></span>Jeder 3. ueber 65 stuerzt jaehrlich. &gt;400.000 Krankenhauseinweisungen/Jahr</li>
+                    <li><span class="bullet"></span>AOK Bayern: Balance + Kraft 2x/Woche = 20% weniger Stuerze seit 2007</li>
+                    <li><span class="bullet"></span>Hueftfraktur-Behandlung kostet &gt;1 Mrd. &euro;/Jahr in Deutschland</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;">Marketing-Angle & Hooks</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Hook:</strong> &bdquo;Sicher auf den Beinen. In jedem Alter.&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Kaeufer:</strong> Erwachsene Kinder kaufen fuer Eltern (Geschenk-Angle)</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Autoritaet:</strong> &bdquo;Aerztlich empfohlen, zu Hause trainierbar&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>B2B:</strong> Physiotherapie-Praxen, Seniorenheime, Krankenkassen-Programme</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>SEO:</strong> &bdquo;Sturzpraevention Senioren&ldquo;, &bdquo;Gleichgewicht trainieren Alter&ldquo;</li>
+                </ul>
+            </div>
+        </div>
+        <div class="grid-1" style="margin-top:16px;">
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--positive);margin-bottom:12px;">Action Steps</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--positive)"></span>Eigene Landingpage: surfinbalance.net/senioren &mdash; groessere Schrift, Vertrauenssignale, Arzt-Empfehlungen</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Meta Ad (Zielgruppe 35-55, Interest: Elternpflege): &bdquo;Das beste Geschenk fuer meine Mama? Unabhaengigkeit.&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Partner mit Physiotherapie-Praxen: Empfehlungsflyer + Provisionsprogramm</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Krankenkassen-Kooperation: Praevention-Kurs-Zertifizierung anstreben</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>&bdquo;Starter Set Senioren&ldquo; Bundle: Board + Haltestange + Anfaenger-Videokurs</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANKLE REHAB -->
+    <section class="section" id="audience-ankle">
+        <div class="section-header">
+            <span class="section-badge" style="background:var(--orange-glow);color:var(--orange);">Tier A</span>
+            <h3 class="section-title">Sprunggelenk-Reha & Sportler</h3>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">Millionen Vereinssportler</span>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;">Mechanismus & Evidenz</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet"></span>Balance-Boards trainieren neuromuskuleere Feedback-Schleifen die nach Verletzungen geschaedigt sind</li>
+                    <li><span class="bullet"></span>Bahr et al. 1997: Balance-Board-Training reduziert Sprunggelenk-Rezidive signifikant</li>
+                    <li><span class="bullet"></span>BISp: 29-80% relative Risikoreduktion fuer Sportverletzungen</li>
+                    <li><span class="bullet"></span>Bis zu 70% Rezidivrate ohne Prophylaxe &mdash; riesiger Schmerzpunkt</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;">Marketing-Angle & Hooks</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Hook Reha:</strong> &bdquo;Nach der Physio ist vor dem Training&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Hook Praevention:</strong> &bdquo;Nie wieder umknicken.&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Kaeufer:</strong> Sportler 15-35, Vereinsspieler (Fussball, Volleyball, Handball, Basketball)</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Partner:</strong> Physiotherapie-Praxen, Sportvereine, Sportmediziner</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>SEO:</strong> &bdquo;Sprunggelenk staerken&ldquo;, &bdquo;Balance Board Reha&ldquo;</li>
+                </ul>
+            </div>
+        </div>
+        <div class="grid-1" style="margin-top:16px;">
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--positive);margin-bottom:12px;">Action Steps</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--positive)"></span>Meta Ad: UGC Sportler-Testimonial &bdquo;3x umgeknickt in einer Saison. Seit dem Board: 0 Verletzungen.&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Vereins-Paket: 5er/10er Bundle mit Mengenrabatt fuer Sportvereine</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Physiotherapie-Empfehlungsprogramm: Praxis erhaelt Provision pro Verkauf</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>App-Content: &bdquo;Sprunggelenk-Stabilisierung&ldquo; Programm hinzufuegen</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADHD KIDS -->
+    <section class="section" id="audience-adhd">
+        <div class="section-header">
+            <span class="section-badge" style="background:var(--orange-glow);color:var(--orange);">Tier A</span>
+            <h3 class="section-title">ADHS bei Kindern</h3>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">~500.000 diagnostizierte Kinder</span>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;">Mechanismus & Evidenz</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet"></span>Balance-Training stimuliert das Kleinhirn &mdash; neurobiologisch mit ADHS verknuepft</li>
+                    <li><span class="bullet"></span>Meta-Analyse: Koerperliche Bewegung ist die effektivste nicht-medikamentoese Methode (Cohens d ~1,0)</li>
+                    <li><span class="bullet"></span>LWL-Klinik Muenster (DGPPN 2022): Balance-intensives Training verbesserte Aufmerksamkeit signifikant</li>
+                    <li><span class="bullet"></span>Ziereis & Jansen 2015: Koordination/Balance verbessert Arbeitsgedaechtnis bei ADHS-Kindern</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;">Marketing-Angle & Hooks</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Hook:</strong> &bdquo;Bewegung statt Stillsitzen. Balance statt Chaos.&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Ritual:</strong> &bdquo;10 Minuten Balance-Training als Ritual vor den Hausaufgaben&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Kaeufer:</strong> Eltern (v.a. Muetter, 30-45). Suchen Alternativen zu Medikamenten</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Positionierung:</strong> &bdquo;Bewegungsfoerderndes Spielgeraet&ldquo; (keine medizinischen Claims)</li>
+                    <li><span class="bullet" style="background:var(--blue)"></span><strong>Partner:</strong> Ergotherapeuten, Kinderaerzte, ADHS Deutschland e.V.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="grid-1" style="margin-top:16px;">
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--positive);margin-bottom:12px;">Action Steps</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--positive)"></span>Meta Ad (Zielgruppe: Muetter 30-45, Interest: ADHS/Ergotherapie): Eltern-Testimonial &bdquo;Seit dem Board macht mein Sohn freiwillig seine Hausaufgaben.&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Landingpage: surfinbalance.net/kinder-adhs &mdash; wissenschaftlich fundiert, elternfreundlich</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>App-Content: &bdquo;10-Minuten-Konzentrationsritual&ldquo; Kinder-Programm</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Kooperation mit Ergotherapie-Praxen: Empfehlungs-Flyer + Testgeraete</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Kinderfreundliche Board-Designs (bunte Farben, Tier-Motive) als Sonderedition</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIER B AUDIENCES -->
+    <section class="section" id="audience-tierb">
+        <div class="section-header">
+            <span class="section-badge" style="background:rgba(22,108,225,0.08);color:var(--blue);">Tier B</span>
+            <h3 class="section-title">Weitere Nischen-Zielgruppen</h3>
+        </div>
+        <div class="grid-3">
+            <!-- PLANTAR FASCIITIS -->
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;">Fersenfasziitis</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">~8 Mio. Lifetime-Praevalenz, 10% aller Laeufer</div>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Mechanismus:</div>
+                <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Aktiviert intrinsische Fussmuskeln und Wadenmuskulatur durch Mikrobewegungen. Staerkt das Fussgewoelbe, das die Plantarfaszie stuetzt.</p>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Hook:</div>
+                <p style="font-size:12px;color:var(--orange);margin-bottom:12px;">&bdquo;Aktive Fersenheilung statt passives Warten.&ldquo;</p>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Action Steps:</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--positive)"></span>Blog: &bdquo;Fersenfasziitis Uebungen zuhause&ldquo; (SEO)</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Meta Ad: Laeufer-Testimonial &bdquo;Mein Lauf-Comeback&ldquo;</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>App: Fuss-Staerkungsprogramm (6 Wochen)</li>
+                </ul>
+            </div>
+
+            <!-- LIPEDEMA -->
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;">Lipoedem</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">3,3-3,8 Mio. Frauen in DE, massiv unterversorgt</div>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Mechanismus:</div>
+                <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Aktiviert die Bein-Muskelpumpe fuer Lymph-Drainage. Sanfte Belastung ohne Impact. S2k-Leitlinie 2024 empfiehlt Bewegungstherapie. Schmerz-Reduktion bis 30%.</p>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Hook:</div>
+                <p style="font-size:12px;color:var(--orange);margin-bottom:12px;">&bdquo;Sanfte Bewegung, die deine Beine versteht.&ldquo;</p>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Action Steps:</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--positive)"></span>Empathische Lipoedem-Community-Kooperation</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Nie Gewichtsverlust erwaehnen (Sensibilitaet!)</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Instagram: Lipoedem-Influencer-Seeding</li>
+                </ul>
+            </div>
+
+            <!-- PREGNANCY -->
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;">Schwangerschaft</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">~700.000 Schwangere/Jahr in DE</div>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Mechanismus:</div>
+                <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Erhaelt Balance bei verschobenem Schwerpunkt. Aktiviert Beckenboden + Tiefenmuskulatur sanft. Studie: Balance-Training verkuerzt Geburt um ~1 Stunde.</p>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Hook:</div>
+                <p style="font-size:12px;color:var(--orange);margin-bottom:12px;">&bdquo;Stark durch die Schwangerschaft. Sanft fuer euch beide.&ldquo;</p>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Action Steps:</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--positive)"></span>Hebammen-Partnerprogramm</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>2 Phasen: Praenatal + Rueckbildung</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Meta Ad: Mami-Testimonial + Gynaekologin</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECOND ROW TIER B -->
+        <div class="grid-3" style="margin-top:20px;">
+            <!-- SCOLIOSIS -->
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;">Skoliose</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">~2% der Jugendlichen, Maedchen 3,5x haeufiger</div>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Mechanismus:</div>
+                <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Skoliose-Patienten haben nachgewiesene propriozeptive Defizite (European Spine Journal). Balance-Training adressiert genau diese Defizite.</p>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Hook:</div>
+                <p style="font-size:12px;color:var(--orange);margin-bottom:12px;">&bdquo;Deine Wirbelsaeule. Dein Training. Jeden Tag.&ldquo;</p>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Action Steps:</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--positive)"></span>Schroth-Therapeuten-Partnerschaft</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Content: &bdquo;Skoliose Uebungen zuhause&ldquo;</li>
+                </ul>
+            </div>
+
+            <!-- POST-STROKE -->
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;">Post-Schlaganfall</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">~270.000/Jahr, 64% brauchen Therapie nach 1 Jahr</div>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Mechanismus:</div>
+                <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Nutzt Neuroplastizitaet &mdash; instabile Oberflaechen zwingen das Gehirn, neue neuronale Pfade fuer Haltungskontrolle zu schaffen. RCT (n=136): signifikante Balance-Verbesserungen.</p>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Hook:</div>
+                <p style="font-size:12px;color:var(--orange);margin-bottom:12px;">&bdquo;Jeder Schritt zurueck ins Leben zaehlt.&ldquo;</p>
+                <div style="font-size:11px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">Action Steps:</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--positive)"></span>B2B: Reha-Kliniken + ambulante Neuro-Praxen</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Pflegende Angehoerige als Zielgruppe</li>
+                </ul>
+            </div>
+
+            <!-- META ADS ANGLE SUMMARY -->
+            <div class="card" style="background:rgba(230,127,34,0.04);">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;">Creative Framework</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Fuer alle Zielgruppen gleich</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--orange)"></span><strong>Format:</strong> 4:5 Hochformat, 30-60s</li>
+                    <li><span class="bullet" style="background:var(--orange)"></span><strong>Hook:</strong> Schmerz-/Problempunkt in ersten 3s</li>
+                    <li><span class="bullet" style="background:var(--orange)"></span><strong>Mitte:</strong> Board als Loesung + Demo</li>
+                    <li><span class="bullet" style="background:var(--orange)"></span><strong>Ende:</strong> Ergebnis + CTA zum Quiz</li>
+                    <li><span class="bullet" style="background:var(--orange)"></span><strong>Untertitel:</strong> Immer (Sound-off)</li>
+                    <li><span class="bullet" style="background:var(--orange)"></span><strong>UGC:</strong> Echte Nutzer &gt; Stockvideo</li>
+                    <li><span class="bullet" style="background:var(--orange)"></span><strong>Testen:</strong> 5-10 Creatives/Woche</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL ANGLE MAP -->
+    <section class="section" id="angles">
+        <div class="section-header">
+            <span class="section-badge">Winkel-Map</span>
+            <h3 class="section-title">Alle Marketing-Angles auf einen Blick</h3>
+        </div>
+        <div class="card" style="overflow-x:auto;">
+            <table class="comp-table">
+                <thead>
+                    <tr><th>Angle</th><th>Zielgruppe</th><th>Hook</th><th>Landingpage</th><th>Quiz-Segment</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="tag tag-info">Buero</span></td>
+                        <td>Bueroangestellte 25-55</td>
+                        <td>&bdquo;Arbeite im Stehen. Trainiere nebenbei.&ldquo;</td>
+                        <td>/buero</td>
+                        <td>Arbeitsplatz</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-info">Fitness</span></td>
+                        <td>Aktive Erwachsene 30-50</td>
+                        <td>&bdquo;Dein Home-Gym-Upgrade fuer &euro;180&ldquo;</td>
+                        <td>/fitness</td>
+                        <td>Core-Training</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-warning">Senioren</span></td>
+                        <td>Kinder kaufen fuer Eltern</td>
+                        <td>&bdquo;Sicher auf den Beinen. In jedem Alter.&ldquo;</td>
+                        <td>/senioren</td>
+                        <td>Sturzpraevention</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-good">Reha/Sport</span></td>
+                        <td>Sportler 15-35</td>
+                        <td>&bdquo;Nie wieder umknicken.&ldquo;</td>
+                        <td>/sport-reha</td>
+                        <td>Verletzungspraevention</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-good">ADHS</span></td>
+                        <td>Eltern 30-45</td>
+                        <td>&bdquo;10 Min Balance = bessere Konzentration&ldquo;</td>
+                        <td>/kinder-adhs</td>
+                        <td>Kind-Fokus</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-critical">Schmerz</span></td>
+                        <td>Fersenfasziitis-Betroffene</td>
+                        <td>&bdquo;Aktive Fersenheilung statt passives Warten&ldquo;</td>
+                        <td>/ferse</td>
+                        <td>Fuss-Reha</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-critical">Lipoedem</span></td>
+                        <td>Frauen 20-50</td>
+                        <td>&bdquo;Sanfte Bewegung, die deine Beine versteht&ldquo;</td>
+                        <td>/lipoedem</td>
+                        <td>Lymph-Drainage</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-info">Schwanger</span></td>
+                        <td>Schwangere 25-40</td>
+                        <td>&bdquo;Stark durch die Schwangerschaft&ldquo;</td>
+                        <td>/schwangerschaft</td>
+                        <td>Praenatal</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-info">Fun</span></td>
+                        <td>Familien, Kinder</td>
+                        <td>&bdquo;Surfen im Wohnzimmer. Der Spass-Faktor.&ldquo;</td>
+                        <td>/familie</td>
+                        <td>Spass/Geschenk</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-warning">Physio</span></td>
+                        <td>Physiotherapeuten (B2B)</td>
+                        <td>&bdquo;Das Reha-Tool fuer Ihre Praxis&ldquo;</td>
+                        <td>/physiotherapie</td>
+                        <td>B2B</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ROOT CAUSES -->
+    <div class="section-divider" id="rootcause">
+        <h2>Warum die Performance stagniert</h2>
+        <p>Ursachenanalyse &mdash; die Seite ist stark, die Probleme liegen anderswo</p>
+    </div>
+
+    <section class="section">
+        <div class="section-header">
+            <span class="section-badge">Diagnose</span>
+            <h3 class="section-title">6 Ursachen fuer die Performance-Stagnation</h3>
+        </div>
+        <div class="grid-3">
+            <div class="card root-cause-card">
+                <div class="root-cause-num">01</div>
+                <span class="tag tag-critical">Kritisch</span>
+                <div class="root-cause-title">Creative Fatigue</div>
+                <div class="root-cause-desc">Dieselben Ads laufen zu lange ohne Refresh. Metas Algorithmus bestraft veraltete Creatives mit steigenden CPMs und sinkender Reichweite. Neue Angles und Formate noetig.</div>
+            </div>
+            <div class="card root-cause-card">
+                <div class="root-cause-num">02</div>
+                <span class="tag tag-critical">Kritisch</span>
+                <div class="root-cause-title">Keine Retention Engine</div>
+                <div class="root-cause-desc">80.000+ Kunden, aber Klaviyo wird nur transaktional genutzt. Keine E-Mail-Flows = kein kostenloser Umsatz = hoehere CPA mit jedem Monat. Riesiges ungenutztes Potenzial.</div>
+            </div>
+            <div class="card root-cause-card">
+                <div class="root-cause-num">03</div>
+                <span class="tag tag-warning">Pruefen</span>
+                <div class="root-cause-title">Taboola-Budgetverteilung</div>
+                <div class="root-cause-desc">Taboola-Traffic ist wahrscheinlich minderwertig fuer ein &euro;180-Produkt. Wie viel Budget fliesst hierhin vs. Meta? Spend-Daten analysieren und ggf. umschichten.</div>
+            </div>
+            <div class="card root-cause-card">
+                <div class="root-cause-num">04</div>
+                <span class="tag tag-warning">Systemisch</span>
+                <div class="root-cause-title">Paid-Zielgruppen zu breit</div>
+                <div class="root-cause-desc">Die Produktseite adressiert viele Zielgruppen (gut fuer Organic). Aber Paid braucht Fokus &mdash; Meta kann nicht optimieren, wenn die Zielgruppe zu fragmentiert ist.</div>
+            </div>
+            <div class="card root-cause-card">
+                <div class="root-cause-num">05</div>
+                <span class="tag tag-warning">Veraltet</span>
+                <div class="root-cause-title">Autoritaetssignale erneuern</div>
+                <div class="root-cause-desc">&bdquo;Testsieger 2023&ldquo; verliert jedes Jahr an Kraft. Frische Zertifizierungen, Studien-Kooperationen oder neue Awards wuerden die Premium-Positionierung staerken.</div>
+            </div>
+            <div class="card root-cause-card">
+                <div class="root-cause-num">06</div>
+                <span class="tag tag-critical">Kritisch</span>
+                <div class="root-cause-title">Kein Lead-Capture-System</div>
+                <div class="root-cause-desc">Kein Quiz-Funnel, kein E-Mail-Capture-Popup. 97%+ der Besucher kaufen nicht beim ersten Besuch &mdash; ohne Lead-Erfassung sind sie fuer immer verloren.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TURNAROUND -->
+    <div class="section-divider">
+        <h2>Skalierungsstrategie</h2>
+        <p>4-Phasen-Plan &mdash; 12 Wochen zu skalierbarem, profitablem Wachstum</p>
+    </div>
+
+    <!-- PHASE 1 -->
+    <section class="section" id="phase1">
+        <div class="section-header">
+            <span class="section-badge" style="background:var(--orange-glow);color:var(--orange);">Phase 1</span>
+            <h3 class="section-title">Bestehendes optimieren</h3>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">Wochen 1-2</span>
+        </div>
+        <div class="grid-3">
+            <div class="card phase-card p1">
+                <div class="phase-label">Daten-Audit mit Clarity & Shopify</div>
+                <ul class="phase-items">
+                    <li>Clarity-Heatmaps analysieren: wo droppen Mobile-User ab?</li>
+                    <li>Session Recordings ansehen: was verwirrt Besucher?</li>
+                    <li>Shopify-Conversion-Daten: ATC-Rate, Checkout-CVR, AOV</li>
+                    <li>Headline- und CTA-Varianten via ABConvert testen</li>
+                    <li>Wettbewerber-Vergleichschart auf Produktseite testen</li>
+                    <li>Bestehende Upsell-Performance pruefen und optimieren</li>
+                </ul>
+            </div>
+            <div class="card phase-card p1">
+                <div class="phase-label">Angebots-Umstrukturierung</div>
+                <ul class="phase-items">
+                    <li>&euro;359,90 Vergleichspreis pruefen (EU-Omnibus-Compliance)</li>
+                    <li>3-Stufen-Angebote bauen:</li>
+                    <li><strong style="color:var(--text-primary)">Starter-Kit</strong> &euro;129,99</li>
+                    <li><strong style="color:var(--orange)">Komplett-Set</strong> &euro;179,99 &bdquo;Am beliebtesten&ldquo;</li>
+                    <li><strong style="color:var(--text-primary)">Familien-Bundle</strong> &euro;299,99 &bdquo;Bester Wert&ldquo;</li>
+                    <li>Upsell-Flow staerken: hoehere Margen-Items testen</li>
+                </ul>
+            </div>
+            <div class="card phase-card p1">
+                <div class="phase-label">UGC & Lead-Capture starten</div>
+                <ul class="phase-items">
+                    <li>Klaviyo Post-Purchase Review Flow einrichten</li>
+                    <li>Foto-/Video-Reviews incentivieren (&euro;10 Zubehoer-Rabatt)</li>
+                    <li>Quiz-Funnel Konzept entwickeln: &bdquo;Welcher Board-Typ bist du?&ldquo;</li>
+                    <li>E-Mail-Capture testen (Exit-Intent oder Quiz-basiert)</li>
+                    <li>Ziel: <strong style="color:var(--orange)">UGC-Bibliothek fuer Ad-Creatives aufbauen</strong></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section class="section" id="phase2">
+        <div class="section-header">
+            <span class="section-badge" style="background:rgba(22,108,225,0.08);color:var(--blue);">Phase 2</span>
+            <h3 class="section-title">Akquise-Engine aufbauen</h3>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">Wochen 2-4</span>
+        </div>
+        <div class="grid-2">
+            <div class="card phase-card p2">
+                <div class="phase-label">Einen Hero-Kunden definieren</div>
+                <ul class="phase-items">
+                    <li><strong style="color:var(--blue)">Primaer:</strong> Aktive Erwachsene 30-50, die ein spassiges, effektives Core-Workout zu Hause wollen</li>
+                    <li><strong style="color:var(--text-secondary)">Sekundaer:</strong> Eltern (Geschenk-Angle)</li>
+                    <li><strong style="color:var(--text-muted)">Tertiaer:</strong> Physio/Reha (Autoritaets-Angle)</li>
+                    <li>Mit dem Primaer-Kunden in ALLEN Paid-Kanaelen fuehren</li>
+                </ul>
+            </div>
+            <div class="card phase-card p2">
+                <div class="phase-label">Meta Ads Creative-Strategie</div>
+                <ul class="phase-items">
+                    <li><strong style="color:var(--blue)">Angle 1:</strong> &bdquo;Home-Gym-Upgrade&ldquo; &mdash; UGC-Testimonial mit 30-Tage-Transformation</li>
+                    <li><strong style="color:var(--blue)">Angle 2:</strong> &bdquo;Spass-Faktor&ldquo; &mdash; Lifestyle/Familien-Content, TikTok-nativ</li>
+                    <li><strong style="color:var(--blue)">Angle 3:</strong> &bdquo;Physio-Empfohlen&ldquo; &mdash; Autoritaets-Angle mit professioneller Empfehlung</li>
+                    <li>4:5 Hochformat-Video, 30-60s, Untertitel Pflicht, Hook in ersten 3s</li>
+                    <li>5-10 neue Creatives pro Woche. Echte Creative-Variation, nicht nur Hook-Swaps.</li>
+                    <li><strong style="color:var(--negative)">Taboola killen</strong> &mdash; 100% zu Meta umschichten. Start &euro;50-100/Tag, Gewinner auf &euro;200-500/Tag skalieren</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section class="section" id="phase3">
+        <div class="section-header">
+            <span class="section-badge" style="background:rgba(212,136,10,0.08);color:var(--warning);">Phase 3</span>
+            <h3 class="section-title">Retention-Engine aufbauen</h3>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">Wochen 3-6</span>
+        </div>
+        <div class="grid-3">
+            <div class="card phase-card p3">
+                <div class="phase-label">5 Klaviyo E-Mail-Flows</div>
+                <ul class="phase-items">
+                    <li><strong style="color:var(--warning)">Welcome</strong> &mdash; Markenstory, Produkt-Education, Social Proof, Erstkaeufer-Angebot</li>
+                    <li><strong style="color:var(--warning)">Abandoned Cart</strong> &mdash; Erinnerung, Testimonial + FAQ, letzte Chance</li>
+                    <li><strong style="color:var(--warning)">Post-Purchase</strong> &mdash; 14 E-Mails ueber 60 Tage: Onboarding, App-Aktivierung, Uebungen, Bewertungen, Zubehoer-Upsells, Empfehlungen</li>
+                    <li><strong style="color:var(--warning)">Win-Back</strong> &mdash; Vergangene Kunden reaktivieren</li>
+                    <li><strong style="color:var(--warning)">Quiz-Flow</strong> &mdash; Quiz-Abschliesser pflegen, die nicht gekauft haben</li>
+                </ul>
+            </div>
+            <div class="card phase-card p3">
+                <div class="phase-label">Quiz-Funnel fuer Lead-Capture</div>
+                <ul class="phase-items">
+                    <li>&bdquo;Welcher Balance-Board-Typ bist du?&ldquo; &mdash; 10-15 Fragen</li>
+                    <li>Ziele, Fitness-Level, fuer wen</li>
+                    <li>Personalisierte Empfehlung spiegelt Antworten zurueck</li>
+                    <li>E-Mail-Capture VOR der Ergebnisanzeige</li>
+                    <li>On-Site UND als Meta-Ad-Landingpage einsetzen</li>
+                </ul>
+            </div>
+            <div class="card phase-card p3">
+                <div class="phase-label">Community-Content-Flywheel</div>
+                <ul class="phase-items">
+                    <li>#SurfinChallenge starten &mdash; 30-Tage Balance-Board-Challenge</li>
+                    <li>Taegliche Uebungen aus der App</li>
+                    <li>Auf Instagram/TikTok teilen</li>
+                    <li>UGC sammeln und als Ad-Creative wiederverwerten</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 4 -->
+    <section class="section" id="phase4">
+        <div class="section-header">
+            <span class="section-badge" style="background:rgba(45,143,94,0.08);color:var(--positive);">Phase 4</span>
+            <h3 class="section-title">Skalieren & Optimieren</h3>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">Wochen 6-12</span>
+        </div>
+        <div class="grid-4">
+            <div class="card phase-card p4">
+                <div class="phase-label">Produkt-Erweiterung</div>
+                <ul class="phase-items">
+                    <li>Eigener Kinder-Funnel</li>
+                    <li>Zubehoer-Linie (Grip Tape, Rollen, Taschen, Matte)</li>
+                    <li>App Premium Stufe mit personalisierten Programmen</li>
+                    <li>Ziel: AOV von &euro;180 auf <strong style="color:var(--positive)">&euro;220+</strong></li>
+                </ul>
+            </div>
+            <div class="card phase-card p4">
+                <div class="phase-label">Influencer-Strategie</div>
+                <ul class="phase-items">
+                    <li>Produkt an 20 Mikro-Influencer seeden (5K-50K)</li>
+                    <li>Fitness-, Physio-, Familien-Nischen</li>
+                    <li>UGC-Nutzungsrechte verhandeln</li>
+                    <li>Physiotherapie-Praxen als Partner</li>
+                </ul>
+            </div>
+            <div class="card phase-card p4">
+                <div class="phase-label">SEO-Content</div>
+                <ul class="phase-items">
+                    <li>2 Beitraege/Woche</li>
+                    <li>&bdquo;Balance Board Test&ldquo;</li>
+                    <li>&bdquo;Balance Board Uebungen&ldquo;</li>
+                    <li>&bdquo;Gleichgewichtstraining Vorteile&ldquo;</li>
+                    <li>YouTube-Kanal mit Tutorials</li>
+                </ul>
+            </div>
+            <div class="card phase-card p4">
+                <div class="phase-label">Full-Funnel-Tracking</div>
+                <ul class="phase-items">
+                    <li>CPA &rarr; Landingpage CVR</li>
+                    <li>ATC-Rate &rarr; Checkout CVR</li>
+                    <li>AOV &rarr; E-Mail-Umsatz</li>
+                    <li>60-Tage-LTV</li>
+                    <li>Monatlicher Review-Zyklus</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="section" id="metrics">
+        <div class="section-header">
+            <span class="section-badge">Ziel-KPIs</span>
+            <h3 class="section-title">Erfolgskennzahlen & Ziele</h3>
+        </div>
+        <div class="card">
+            <div class="metric-row">
+                <div>
+                    <div class="metric-name">CPA (Kosten pro Akquise)</div>
+                    <div class="metric-current">Bei &euro;180 AOV ergibt das 6:1 ROAS vor E-Mail-Umsatz</div>
+                </div>
+                <div class="metric-bar-bg"><div class="metric-bar" style="width:70%;background:var(--orange);"></div></div>
+                <div class="metric-target">&lt; &euro;30</div>
+            </div>
+            <div class="metric-row">
+                <div>
+                    <div class="metric-name">Landingpage Conversion Rate</div>
+                    <div class="metric-current">Anstieg von geschaetzt &lt; 1,5%</div>
+                </div>
+                <div class="metric-bar-bg"><div class="metric-bar" style="width:50%;background:var(--blue);"></div></div>
+                <div class="metric-target">&gt; 3%</div>
+            </div>
+            <div class="metric-row">
+                <div>
+                    <div class="metric-name">Add-to-Cart-Rate</div>
+                    <div class="metric-current">% der Seitenbesucher</div>
+                </div>
+                <div class="metric-bar-bg"><div class="metric-bar" style="width:45%;background:var(--orange);"></div></div>
+                <div class="metric-target">&gt; 8%</div>
+            </div>
+            <div class="metric-row">
+                <div>
+                    <div class="metric-name">Checkout Conversion</div>
+                    <div class="metric-current">% der Add-to-Cart</div>
+                </div>
+                <div class="metric-bar-bg"><div class="metric-bar" style="width:75%;background:var(--blue);"></div></div>
+                <div class="metric-target">&gt; 60%</div>
+            </div>
+            <div class="metric-row">
+                <div>
+                    <div class="metric-name">E-Mail-Umsatzanteil</div>
+                    <div class="metric-current">Aktuell geschaetzt &lt; 5%</div>
+                </div>
+                <div class="metric-bar-bg"><div class="metric-bar" style="width:35%;background:var(--warning);"></div></div>
+                <div class="metric-target">&gt; 20%</div>
+            </div>
+            <div class="metric-row">
+                <div>
+                    <div class="metric-name">UGC Foto-/Video-Reviews</div>
+                    <div class="metric-current">Aktuell 906 Text-Reviews, UGC ausbaufaehig</div>
+                </div>
+                <div class="metric-bar-bg"><div class="metric-bar" style="width:40%;background:var(--warning);"></div></div>
+                <div class="metric-target">50+ UGC in 60 Tagen</div>
+            </div>
+            <div class="metric-row">
+                <div>
+                    <div class="metric-name">Durchschnittlicher Bestellwert</div>
+                    <div class="metric-current">Aktuell &euro;180 flat</div>
+                </div>
+                <div class="metric-bar-bg"><div class="metric-bar" style="width:82%;background:var(--positive);"></div></div>
+                <div class="metric-target">&euro;220+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section" id="roadmap">
+        <div class="section-header">
+            <span class="section-badge">Roadmap</span>
+            <h3 class="section-title">Prioritaeten-Roadmap</h3>
+        </div>
+        <div class="roadmap">
+            <div class="roadmap-phase">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-label" style="color:var(--orange);">P0</div>
+                <div class="roadmap-title">Daten & Optimierung</div>
+                <div class="roadmap-time">Woche 1</div>
+                <ul class="roadmap-features">
+                    <li>Clarity-Heatmaps analysieren</li>
+                    <li>Shopify-Conversion-Daten pruefen</li>
+                    <li>Omnibus-Preischeck</li>
+                    <li>3-Stufen-Angebote bauen</li>
+                    <li>Taboola-Spend analysieren</li>
+                    <li>Meta Creative-Tests starten</li>
+                </ul>
+            </div>
+            <div class="roadmap-phase">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-label" style="color:var(--blue);">P1</div>
+                <div class="roadmap-title">Bewertungen & E-Mail</div>
+                <div class="roadmap-time">Wochen 2-3</div>
+                <ul class="roadmap-features">
+                    <li>Bewertungs-Sprint</li>
+                    <li>Klaviyo-Automation</li>
+                    <li>Hero-Kunden definieren</li>
+                    <li>Messaging ausrichten</li>
+                    <li>3 Kern-Klaviyo-Flows bauen</li>
+                </ul>
+            </div>
+            <div class="roadmap-phase">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-label" style="color:var(--warning);">P2</div>
+                <div class="roadmap-title">Quiz & Community</div>
+                <div class="roadmap-time">Wochen 3-6</div>
+                <ul class="roadmap-features">
+                    <li>Quiz-Funnel deployen</li>
+                    <li>Lead-Capture-System</li>
+                    <li>30-Tage #SurfinChallenge</li>
+                    <li>UGC-Sammlung</li>
+                    <li>Als Ad-Creative wiederverwerten</li>
+                </ul>
+            </div>
+            <div class="roadmap-phase">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-label" style="color:var(--positive);">P3</div>
+                <div class="roadmap-title">Skalieren & Erweitern</div>
+                <div class="roadmap-time">Wochen 6-12</div>
+                <ul class="roadmap-features">
+                    <li>Influencer-Seeding (20 Creators)</li>
+                    <li>SEO-Content-Kalender</li>
+                    <li>Produktlinie erweitern</li>
+                    <li>Zubehoer-Launch</li>
+                    <li>App Premium Stufe</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEXT STEPS -->
+    <section class="section" id="nextsteps">
+        <div class="section-header">
+            <span class="section-badge">Naechste Schritte</span>
+            <h3 class="section-title">Was wir jetzt brauchen</h3>
+        </div>
+        <div class="grid-3" style="margin-bottom:32px;">
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--positive);margin-bottom:12px;">Bereits vorhanden</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet" style="background:var(--positive)"></span>Shopify-Zugang &#10003;</li>
+                    <li><span class="bullet" style="background:var(--positive)"></span>Microsoft Clarity &#10003;</li>
+                </ul>
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin:16px 0 12px;">Noch benoetigt</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet"></span>Klaviyo Account</li>
+                    <li><span class="bullet"></span>Meta Business Manager</li>
+                    <li><span class="bullet"></span>Google Analytics</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;">Daten fuer Deep Dive</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet"></span>Shopify: Conversion Rate, ATC-Rate, AOV (letzte 90 Tage)</li>
+                    <li><span class="bullet"></span>Ad-Spend-Aufteilung (Taboola vs. Meta vs. andere)</li>
+                    <li><span class="bullet"></span>Meta Ads: aktuelle ROAS, CPA, CPM, CTR</li>
+                    <li><span class="bullet"></span>E-Mail-Listengroesse in Klaviyo</li>
+                    <li><span class="bullet"></span>Clarity: Top-Seiten mit hoher Absprungrate</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--warning);margin-bottom:12px;">Kontext & Assets</div>
+                <ul class="bullet-list">
+                    <li><span class="bullet"></span>Wann genau ist die Performance eingebrochen? Was hat sich geaendert?</li>
+                    <li><span class="bullet"></span>Welche Meta Ads laufen aktuell? (Ad Library Review steht noch aus)</li>
+                    <li><span class="bullet"></span>Produktvideos aus der App fuer UGC-Creatives</li>
+                    <li><span class="bullet"></span>Bereitschaft zur Preis-Umstrukturierung (3-Stufen-Modell)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="cta-title">Starke Basis. Jetzt skalieren.</div>
+            <div class="cta-sub">Die Produktseite steht. 906 Reviews, 80.000+ Kunden, GemPages-LP. Was fehlt: gezielte Akquise, Retention und neue Zielgruppen.</div>
+            <div style="font-size:15px;color:var(--text-secondary);margin-top:16px;">Naechster Schritt: Clarity-Daten + Shopify-Metriken pruefen, Meta Ads analysieren, dann mit Phase 1 starten.</div>
+        </div>
+    </section>
+
+</div>
+
+<!-- SIDEBAR NAV ACTIVE STATE -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('.nav-link');
+    const sections = [];
+    links.forEach(l => {
+        const id = l.getAttribute('href');
+        if (id && id.startsWith('#')) {
+            const el = document.querySelector(id);
+            if (el) sections.push({ link: l, el });
+        }
+    });
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                links.forEach(l => l.classList.remove('active'));
+                const match = sections.find(s => s.el === entry.target);
+                if (match) match.link.classList.add('active');
+            }
+        });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s.el));
+});
+</script>
+</body>
+</html>
